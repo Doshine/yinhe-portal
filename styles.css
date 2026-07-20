@@ -1,6 +1,7 @@
 /* ==========================================================================
    蓝鲸银河下载门户 styles.css
-   设计令牌映射自 docs/design/tokens.json（dark 主题，暗色优先）。
+   设计令牌映射自 docs/design/tokens.json（dark 主题，暗色优先；
+   源文件在管理仓 https://github.com/Doshine/yinhe/blob/master/docs/design/tokens.json）。
    门户无独立构建流程，字面值仅允许出现在本 :root 块内，组件一律引用变量。
    ========================================================================== */
 
