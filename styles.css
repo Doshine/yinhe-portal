@@ -6,26 +6,26 @@
    ========================================================================== */
 
 :root {
-  /* 品牌色 */
+  /* 品牌色（v2.1 §1.1：hover Blue 400、active Blue 600） */
   --color-primary: #2F80FF;
-  --color-primary-hover: #5C9AFF;
-  --color-primary-active: #1F66E5;
+  --color-primary-hover: #5A9EFF;
+  --color-primary-active: #1768E8;
   --color-primary-subtle: rgba(47, 128, 255, 0.12);
   --color-accent: #00C2FF;
   --color-deep-navy: #0B1437;
   --gradient-brand: linear-gradient(135deg, #2F80FF 0%, #00C2FF 100%);
 
-  /* 中性色（dark） */
+  /* 中性色（dark，v2.1 §1.2：Surface 统一 #141B2A，废弃旧值 #1A2130） */
   --color-bg: #0F1420;
-  --color-surface: #1A2130;
-  --color-surface-hover: #242D40;
-  --color-border: #2A3346;
-  --color-divider: #232B3B;
-  --color-text-primary: #E8EAED;
-  --color-text-secondary: #9AA4B2;
-  --color-text-tertiary: #6B7280;
+  --color-surface: #141B2A;
+  --color-surface-hover: #192234;
+  --color-border: #273247;
+  --color-divider: #202B3D;
+  --color-text-primary: #F2F6FC;
+  --color-text-secondary: #AAB7CA;
+  --color-text-tertiary: #7F8EA4;
 
-  /* 字体 */
+  /* 字体（门户工程性字体链，保留） */
   --font-base: -apple-system, 'SF Pro Text', 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
   --font-mono: 'SF Mono', Consolas, 'JetBrains Mono', monospace;
   --text-xs: 11px;
@@ -66,20 +66,20 @@
   --radius-xl: 16px;
   --radius-full: 9999px;
 
-  /* 阴影（dark） */
-  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
-  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.5);
-  --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.6);
+  /* 阴影（dark，v2.1 §1.4 深色 elev1/2/3） */
+  --shadow-sm: 0 1px 2px rgba(2, 6, 14, 0.28), 0 4px 14px rgba(2, 6, 14, 0.18);
+  --shadow-md: 0 10px 28px rgba(2, 6, 14, 0.38), 0 1px 3px rgba(2, 6, 14, 0.28);
+  --shadow-lg: 0 24px 64px rgba(2, 6, 14, 0.54), 0 4px 14px rgba(2, 6, 14, 0.34);
 
-  /* 动效 */
+  /* 动效（v2.1 §1.5：standard 曲线 cubic-bezier(.2,0,0,1)；duration-slow 为门户工程性补充，保留） */
   --duration-fast: 120ms;
   --duration-normal: 200ms;
   --duration-slow: 320ms;
-  --easing-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  --easing-standard: cubic-bezier(0.2, 0, 0, 1);
 
-  /* 层级 */
-  --z-sticky: 1100;
-  --z-toast: 1400;
+  /* 层级（v2.1 §9.2） */
+  --z-sticky: 100;
+  --z-toast: 800;
 }
 
 /* ---------- 基础 ---------- */
@@ -124,7 +124,8 @@ a {
 }
 
 .container {
-  max-width: 1120px;
+  /* 规范 v2.1 §2.5 硬指标：内容最大 1200px */
+  max-width: 1200px;
   margin: 0 auto;
   padding: 0 var(--space-xxl);
 }
@@ -181,7 +182,8 @@ a {
   color: var(--color-text-tertiary);
   background: var(--color-surface-hover);
   border-color: var(--color-border);
-  cursor: pointer;
+  /* 禁用态必须表达“不可点”， WS4 硬指标修正 */
+  cursor: not-allowed;
 }
 
 .btn-sm { padding: 10px var(--space-lg); }
@@ -202,7 +204,8 @@ a {
 .header-inner {
   display: flex;
   align-items: center;
-  height: 64px;
+  /* 规范 v2.1 §2.5 硬指标：顶部导航高 68px */
+  height: 68px;
   gap: var(--space-xxl);
 }
 
@@ -239,6 +242,11 @@ a {
 .hero {
   position: relative;
   overflow: hidden;
+  display: flex;
+  align-items: center;
+  /* 规范 v2.1 §2.5 硬指标：Hero 最小高度 calc(100dvh - 68px)，vh 回退在前 */
+  min-height: calc(100vh - 68px);
+  min-height: calc(100dvh - 68px);
   /* 深空微光背景 */
   background:
     radial-gradient(ellipse 60% 50% at 75% 40%, rgba(47, 128, 255, 0.14), transparent 70%),
@@ -247,11 +255,15 @@ a {
 }
 
 .hero-inner {
+  /* 作为 .hero 的 flex 子项，需显式满宽以保留 .container 居中行为 */
+  width: 100%;
   display: grid;
   grid-template-columns: 1.1fr 0.9fr;
   align-items: center;
   gap: var(--space-page);
-  padding: 96px var(--space-xxl) var(--space-section);
+  /* 垂直居中由 .hero min-height 承担，上下留白对称即可 */
+  padding-top: var(--space-page);
+  padding-bottom: var(--space-page);
 }
 
 .hero-eyebrow {
@@ -270,13 +282,26 @@ a {
   font-size: var(--text-hero);
   font-weight: var(--weight-bold);
   line-height: var(--leading-tight);
-  letter-spacing: 2px;
+  /* §1.3：中文标题字距保持 0 或 -0.01em，移除原 2px 宽字距 */
+  letter-spacing: 0;
+  color: var(--color-text-primary);
+  margin-bottom: var(--space-lg);
+}
+
+/* 标题最多两行（规范 v2.1 §2.5.A） */
+.hero-title-line {
+  display: block;
+}
+
+/* 银河渐变只染关键词，不染整句（规范 v2.1 §2.5.A）；
+   按 §1.1「主视觉文字」使用蓝青两段渐变；
+   最浅锚点 #00C2FF 对底色 #0F1420 对比度 ≈ 8.6:1，最深锚点 #2F80FF ≈ 5.0:1，满足大字 ≥3:1 */
+.hero-kw {
   background: var(--gradient-brand);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
   color: transparent;
-  margin-bottom: var(--space-lg);
 }
 
 .hero-slogan {
@@ -334,13 +359,85 @@ a {
   to { transform: translateY(-12px); }
 }
 
+/* ---------- Hero 仪式感（P2-E） ---------- */
+/* 星河流线背景：透明度 8–16%，stroke-dashoffset 30s 循环，reduced-motion 降级静态 */
+.hero-visual picture {
+  display: block;
+}
+
+.hero-river {
+  position: absolute;
+  inset: -6%;
+  width: 112%;
+  height: 112%;
+  pointer-events: none;
+}
+
+.river-line {
+  fill: none;
+  stroke: url(#brand-grad);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  /* dash 周期均为 20，offset -200 为整倍数，30s 循环无缝 */
+  animation: river-flow 30s linear infinite;
+}
+
+.river-a { opacity: 0.16; stroke-dasharray: 6 14; }
+.river-b { opacity: 0.12; stroke-dasharray: 2 18; animation-direction: reverse; }
+.river-c { opacity: 0.08; stroke-dasharray: 4 16; }
+
+.river-star {
+  fill: var(--color-accent);
+  opacity: 0.5;
+}
+
+@keyframes river-flow {
+  to { stroke-dashoffset: -200; }
+}
+
+/* 行遮罩标题揭示：overflow-hidden 容器 + translateY 100%→0，
+   200–420ms 错峰（200ms 首行 / 320ms+100ms 次行），IntersectionObserver 触发一次。
+   仅在 html.js 下隐藏初始态，无 JS 时标题始终可见。 */
+html.js .hero-title-line {
+  overflow: hidden;
+}
+
+html.js .hero-title .line-inner {
+  display: block;
+  transform: translateY(100%);
+  transition: transform var(--duration-normal) var(--easing-standard);
+}
+
+html.js .hero-title .line-inner-late {
+  transition-duration: var(--duration-slow);
+  transition-delay: 100ms;
+}
+
+html.js .hero-title.is-revealed .line-inner {
+  transform: translateY(0);
+}
+
+/* 全站分区渐入：translateY 16px + opacity，200ms，错峰 ≤3 组（--reveal-delay 0/60/120ms） */
+html.js [data-reveal] {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity var(--duration-normal) var(--easing-standard),
+              transform var(--duration-normal) var(--easing-standard);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+html.js [data-reveal].is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
 /* ---------- 分区通用 ---------- */
 .section {
   padding: var(--space-section) 0;
 }
 
 #guide, #faq {
-  background: rgba(26, 33, 48, 0.35);
+  background: rgba(20, 27, 42, 0.35);
 }
 
 .section-head {
@@ -361,10 +458,27 @@ a {
 }
 
 /* ---------- 下载卡片 ---------- */
+/* 显式 2+3 非等宽布局（规范 v2.1 §2.5.B）：首行 Windows/macOS 主卡，次行 Linux/Android/iOS 次卡。
+   注：整行铺满的 2+3 栅格主:次卡宽比恒为 3:2（2w = 3w′），这是该版式的固有比例；
+   弃用自适应列宽，杜绝孤卡破碎行。 */
 .card-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  grid-template-columns: repeat(6, 1fr);
+  grid-template-areas:
+    "windows windows windows macos   macos   macos"
+    "linux   linux   android android ios     ios";
   gap: var(--space-lg);
+}
+
+.download-card[data-platform="windows"] { grid-area: windows; }
+.download-card[data-platform="macos"]   { grid-area: macos; }
+.download-card[data-platform="linux"]   { grid-area: linux; }
+.download-card[data-platform="android"] { grid-area: android; }
+.download-card[data-platform="ios"]     { grid-area: ios; }
+
+/* manifest 缺失对应平台时降级隐藏（WS4-3），不留空格占位卡 */
+.download-card[hidden] {
+  display: none;
 }
 
 .download-card {
@@ -437,55 +551,254 @@ a {
   font-size: var(--text-sm);
   color: var(--color-text-secondary);
   line-height: var(--leading-relaxed);
-  margin-bottom: var(--space-xl);
+  margin-bottom: var(--space-lg);
   flex: 1;
 }
 
-/* ---------- 安装引导 ---------- */
-.guide-grid {
+/* ---------- 架构选择器（分段控件，规范 v2.1 §3.5：高 36px、圆角 8px） ---------- */
+.arch-seg {
+  display: inline-flex;
+  align-items: stretch;
+  height: 36px;
+  padding: var(--space-xxs);
+  gap: var(--space-xxs);
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  margin-bottom: var(--space-lg);
+}
+
+.arch-option {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--color-text-secondary);
+  font-family: var(--font-base);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  line-height: 1;
+  padding: 0 var(--space-md);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color var(--duration-fast) var(--easing-standard),
+              color var(--duration-fast) var(--easing-standard),
+              box-shadow var(--duration-fast) var(--easing-standard);
+}
+
+.arch-option:hover {
+  color: var(--color-text-primary);
+}
+
+.arch-option:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 1px;
+}
+
+/* 选中态同时具有背景、文字与描边指示器变化（§3.5，不只靠颜色） */
+.arch-option.is-active {
+  background: var(--color-surface-hover);
+  color: var(--color-text-primary);
+  font-weight: var(--weight-semibold);
+  box-shadow: inset 0 0 0 1px var(--color-primary);
+}
+
+/* 包体积标注（manifest 驱动，无数据时隐藏） */
+.card-size {
+  margin-top: var(--space-sm);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--color-text-tertiary);
+  font-variant-numeric: tabular-nums;
+}
+
+.card-size:empty {
+  display: none;
+}
+
+/* ---------- 下载按钮六态状态机（WS4-4） ----------
+   六态：默认 / hover / 按压 / 准备下载 / 校验中 / 失败重试。
+   hover、按压由 :hover/:active 表达；准备下载、校验中、失败重试由
+   data-state 单一属性驱动（main.js setBtnState 唯一入口）。
+   语义色字面值暂以组件级变量登记，待 WS0 tokens 产物接管 :root 后对齐。 */
+.download-btn {
+  --btn-danger: #FF6B7C;   /* v2.1 语义色 · 危险（深色） */
+  --btn-info: #5A9EFF;     /* v2.1 语义色 · 信息（深色） */
+  position: relative;
+  overflow: hidden;
+}
+
+.download-btn[data-state="preparing"],
+.download-btn[data-state="verifying"] {
+  pointer-events: none;
+}
+
+/* 准备下载 / 校验中：底部 2px 不定进度条，只动画 transform */
+.download-btn[data-state="preparing"]::after,
+.download-btn[data-state="verifying"]::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 2px;
+  width: 40%;
+  background: rgba(255, 255, 255, 0.9);
+  animation: btn-indeterminate 1s linear infinite;
+}
+
+.download-btn[data-state="verifying"]::after {
+  background: var(--color-accent);
+  animation-duration: 1.5s;
+}
+
+@keyframes btn-indeterminate {
+  from { transform: translateX(-100%); }
+  to   { transform: translateX(250%); }
+}
+
+/* 失败重试：危险描边 + 文案提示，保持可点以重试 */
+.download-btn[data-state="error"] {
+  background: var(--color-surface-hover);
+  border-color: var(--btn-danger);
+  color: var(--btn-danger);
+  box-shadow: none;
+}
+
+.download-btn[data-state="error"]:hover {
+  transform: none;
+  border-color: var(--btn-danger);
+  background: var(--color-surface);
+  box-shadow: 0 0 0 1px var(--btn-danger);
+}
+
+/* ---------- 企业部署分区（WS4-5，次级强度，与零售下载卡分层） ---------- */
+.section-enterprise {
+  padding-top: 0;
+}
+
+.enterprise-panel {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-xxxl);
+  /* 次级强度：比下载卡更低的表面亮度，无 hover 浮起 */
+  background: rgba(20, 27, 42, 0.35);
+  border: 1px solid var(--color-divider);
+  border-radius: var(--radius-lg);
+  padding: var(--space-xxxl);
+}
+
+.enterprise-eyebrow {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  color: var(--color-accent);
+  /* §1.3：中文标签不做宽字距（0.12em 仅限英文大写分区标签） */
+  letter-spacing: 0;
+  margin-bottom: var(--space-sm);
+}
+
+.enterprise-title {
+  font-size: var(--text-xxl);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-tight);
+  margin-bottom: var(--space-sm);
+}
+
+.enterprise-desc {
+  font-size: var(--text-md);
+  color: var(--color-text-secondary);
+  line-height: var(--leading-relaxed);
+  max-width: 560px;
+}
+
+.enterprise-actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  flex: none;
+  min-width: 240px;
+}
+
+/* ---------- 安装引导（P2-E：平台 Tab 切换，不同时展示五套流程） ---------- */
+/* 页面级 Tab：下划线样式、高 40px（规范 v2.1 §3.5） */
+.guide-tabs {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-xxl);
+  border-bottom: 1px solid var(--color-divider);
+  margin-bottom: var(--space-page);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.guide-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.guide-tab {
+  flex: none;
+  height: 40px;
+  padding: 0 var(--space-xs);
+  background: none;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  color: var(--color-text-secondary);
+  font-family: var(--font-base);
+  font-size: var(--text-md);
+  font-weight: var(--weight-medium);
+  cursor: pointer;
+  transition: color var(--duration-fast) var(--easing-standard),
+              border-color var(--duration-fast) var(--easing-standard);
+}
+
+.guide-tab:hover {
+  color: var(--color-text-primary);
+}
+
+/* 选中态同时具有文字（字重+色）与指示器变化，不只靠颜色（§3.5） */
+.guide-tab.is-active {
+  color: var(--color-text-primary);
+  font-weight: var(--weight-semibold);
+  border-bottom-color: var(--color-primary);
+}
+
+.guide-tab:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.guide-panel[hidden] {
+  display: none;
+}
+
+/* 三动词阶段：下载 / 安装 / 首次连接（规范 v2.1 §2.5.C） */
+.stage-grid {
+  list-style: none;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: var(--space-xxl);
 }
 
-.guide-card {
+.stage-card {
+  display: flex;
+  flex-direction: column;
   background: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
   padding: var(--space-xxl);
-  transition: transform var(--duration-normal) var(--easing-standard),
-              border-color var(--duration-normal) var(--easing-standard),
-              box-shadow var(--duration-normal) var(--easing-standard);
 }
 
-.guide-card:hover {
-  transform: translateY(-4px);
-  border-color: var(--color-primary);
-  box-shadow: var(--shadow-md);
-}
-
-.guide-title {
-  font-size: var(--text-xl);
-  font-weight: var(--weight-semibold);
-  margin-bottom: var(--space-xl);
+.stage-head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  margin-bottom: var(--space-md);
   padding-bottom: var(--space-md);
   border-bottom: 1px solid var(--color-divider);
 }
 
-.steps {
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-lg);
-}
-
-.step {
-  display: flex;
-  gap: var(--space-md);
-  align-items: flex-start;
-}
-
-.step-num {
+.stage-num {
   flex: none;
   width: 24px;
   height: 24px;
@@ -497,13 +810,66 @@ a {
   display: flex;
   align-items: center;
   justify-content: center;
-  margin-top: var(--space-xxs);
 }
 
-.step-text {
+.stage-verb {
+  font-size: var(--text-xl);
+  font-weight: var(--weight-semibold);
+}
+
+.stage-text {
+  flex: 1;
   font-size: var(--text-md);
   color: var(--color-text-secondary);
   line-height: var(--leading-relaxed);
+}
+
+.stage-note {
+  margin-top: var(--space-sm);
+  font-size: var(--text-sm);
+  color: var(--color-text-tertiary);
+  line-height: var(--leading-relaxed);
+}
+
+/* 截图占位框：虚线框 + 平台图标；HTML 注释标明正式截图位 */
+.shot-placeholder {
+  margin-top: var(--space-lg);
+  aspect-ratio: 16 / 9;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  border: 1.5px dashed var(--color-border);
+  border-radius: var(--radius-md);
+  background: rgba(20, 27, 42, 0.35);
+  color: var(--color-text-tertiary);
+}
+
+.shot-placeholder svg {
+  width: 32px;
+  height: 32px;
+  opacity: 0.6;
+  fill: url(#brand-grad);
+}
+
+.shot-placeholder .shot-label {
+  font-size: var(--text-xs);
+  letter-spacing: 0;
+}
+
+/* 命令、端口、ID 等宽样式（规范 v2.1 §2.5.D） */
+.stage-text code,
+.faq-a code {
+  font-family: var(--font-mono);
+  font-size: 0.92em;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text-primary);
+  background: var(--color-surface-hover);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: 1px 6px;
+  white-space: nowrap;
 }
 
 /* ---------- 开箱即用 ---------- */
@@ -576,7 +942,49 @@ a {
   background: var(--color-accent);
 }
 
-/* ---------- FAQ ---------- */
+/* ---------- FAQ（P2-E：四类过滤 chips + 200ms 展开动画） ---------- */
+/* 过滤 chips：胶囊仅用于标签/分段控件/状态（§1.4），选中态背景+描边+字重 */
+.faq-chips {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-xxxl);
+}
+
+.faq-chip {
+  height: 32px;
+  padding: 0 var(--space-lg);
+  background: transparent;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-full);
+  color: var(--color-text-secondary);
+  font-family: var(--font-base);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  cursor: pointer;
+  transition: color var(--duration-fast) var(--easing-standard),
+              background-color var(--duration-fast) var(--easing-standard),
+              border-color var(--duration-fast) var(--easing-standard);
+}
+
+.faq-chip:hover {
+  color: var(--color-text-primary);
+  border-color: var(--color-primary);
+}
+
+.faq-chip.is-active {
+  color: var(--color-text-primary);
+  font-weight: var(--weight-semibold);
+  background: var(--color-primary-subtle);
+  border-color: var(--color-primary);
+}
+
+.faq-chip:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
 .faq-list {
   border-top: 1px solid var(--color-divider);
 }
@@ -585,26 +993,35 @@ a {
   border-bottom: 1px solid var(--color-divider);
 }
 
+.faq-item[hidden] {
+  display: none;
+}
+
 .faq-q {
   display: flex;
+  width: 100%;
   align-items: center;
   justify-content: space-between;
   gap: var(--space-lg);
   padding: var(--space-xl) var(--space-xs);
+  background: none;
+  border: 0;
+  text-align: left;
+  font-family: var(--font-base);
   font-size: var(--text-lg);
   font-weight: var(--weight-medium);
   color: var(--color-text-primary);
   cursor: pointer;
-  list-style: none;
   transition: color var(--duration-fast) var(--easing-standard);
-}
-
-.faq-q::-webkit-details-marker {
-  display: none;
 }
 
 .faq-q:hover {
   color: var(--color-primary-hover);
+}
+
+.faq-q:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: -2px;
 }
 
 .chevron {
@@ -615,16 +1032,46 @@ a {
   transition: transform var(--duration-normal) var(--easing-standard);
 }
 
-.faq-item[open] .chevron {
+.faq-item[data-open="true"] .chevron {
   transform: rotate(180deg);
 }
 
+/* 单项展开 200ms 高度动画（grid 0fr→1fr，Motion Normal），替换 details 原生瞬开 */
 .faq-a {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows var(--duration-normal) var(--easing-standard);
+}
+
+.faq-item[data-open="true"] .faq-a {
+  grid-template-rows: 1fr;
+}
+
+.faq-a-inner {
+  overflow: hidden;
+  min-height: 0;
+}
+
+.faq-a-inner > p {
   padding: 0 var(--space-xs) var(--space-xl);
   font-size: var(--text-md);
   color: var(--color-text-secondary);
   line-height: var(--leading-relaxed);
   max-width: 640px;
+}
+
+/* 页尾单一支持入口（规范 v2.1 §2.5.D） */
+.faq-support {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-lg);
+  margin-top: var(--space-xxxl);
+}
+
+.faq-support-text {
+  font-size: var(--text-md);
+  color: var(--color-text-secondary);
 }
 
 /* ---------- 页脚 ---------- */
@@ -696,7 +1143,6 @@ a {
   .hero-inner {
     grid-template-columns: 1fr;
     text-align: center;
-    padding-top: var(--space-section);
   }
 
   .hero-desc {
@@ -708,23 +1154,61 @@ a {
     justify-content: center;
   }
 
-  .hero-visual {
-    order: -1;
-  }
-
+  /* 视觉素材移到标题下方（规范 v2.1 §2.5.A）：
+     移除原图前置排序，DOM 自然顺序即标题→CTA→图，CTA 保持首屏可见 */
   .hero-logo {
     max-width: 300px;
+    margin: 0 auto;
   }
 
-  .guide-grid,
+  .stage-grid,
   .feature-grid {
     grid-template-columns: 1fr;
     max-width: 560px;
     margin: 0 auto;
   }
+
+  /* Tab 条移动端可横滑，靠左排列避免裁切 */
+  .guide-tabs {
+    justify-content: flex-start;
+    gap: var(--space-xl);
+  }
+
+  .enterprise-panel {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .enterprise-actions {
+    width: 100%;
+    min-width: 0;
+  }
 }
 
-@media (max-width: 640px) {
+/* 761–960px 补断点防挤压：2+3 收为两列，iOS 禁用卡通栏收尾 */
+@media (min-width: 761px) and (max-width: 960px) {
+  .card-grid {
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-areas:
+      "windows macos"
+      "linux   android"
+      "ios     ios";
+  }
+}
+
+@media (max-width: 760px) {
+  /* 移动端单列（WS4-1） */
+  .card-grid {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "windows"
+      "macos"
+      "linux"
+      "android"
+      "ios";
+  }
+
+  /* 五项导航 + CTA 在 <800px 会溢出，随单列断点一并收起 */
   .site-nav {
     display: none;
   }
@@ -732,22 +1216,19 @@ a {
   .header-cta {
     margin-left: auto;
   }
+}
 
+@media (max-width: 640px) {
   .container {
     padding: 0 var(--space-lg);
   }
 
   .hero-inner {
-    padding-top: var(--space-page);
     gap: var(--space-xxxl);
   }
 
   .section {
     padding: 64px 0;
-  }
-
-  .card-grid {
-    grid-template-columns: 1fr;
   }
 }
 
@@ -758,5 +1239,35 @@ a {
 
   .hero-logo {
     animation: none;
+  }
+
+  /* 星河流线降级为静态虚线（P2-E） */
+  .river-line {
+    animation: none;
+  }
+
+  /* 标题遮罩与分区渐入降级：直接呈现终态（P2-E） */
+  html.js .hero-title .line-inner {
+    transform: none;
+    transition: none;
+  }
+
+  html.js [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  /* FAQ 展开降级为瞬开（P2-E） */
+  .faq-a {
+    transition: none;
+  }
+
+  /* 六态进度动画降级为静态条（WS4-4 验收项） */
+  .download-btn[data-state="preparing"]::after,
+  .download-btn[data-state="verifying"]::after {
+    animation: none;
+    width: 100%;
+    opacity: 0.35;
   }
 }
