@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" class="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -16,7 +16,8 @@
   <meta property="og:description" content="企业自建远程桌面：自有服务器、安全加密、开箱即用。支持 Windows / macOS / Android / iOS / Linux。">
   <meta property="og:image" content="assets/logo-640.png">
   <meta name="twitter:card" content="summary">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="tokens.css?v=20260722-p0-1">
+  <link rel="stylesheet" href="styles.css?v=20260722-p0-1">
 </head>
 <body>
 
@@ -53,22 +54,33 @@
     <section class="hero">
       <div class="container hero-inner">
         <div class="hero-text">
-          <p class="hero-eyebrow">企业自建远程桌面 · 开箱即用</p>
+          <p class="hero-eyebrow"><span class="hero-eyebrow-dot"></span>PRIVATE REMOTE INFRASTRUCTURE · 企业级远程协作</p>
           <!-- 标题最多两行；渐变只染关键词「安全连接」，不染整句（规范 v2.1 §2.5.A）；
                行遮罩揭示：overflow-hidden 行容器 + line-inner translateY 100%→0（P2-E） -->
           <h1 class="hero-title">
-            <span class="hero-title-line"><span class="line-inner">蓝鲸银河</span></span>
-            <span class="hero-title-line"><span class="line-inner line-inner-late"><span class="hero-kw">安全连接</span>每一台设备</span></span>
+            <span class="hero-title-line"><span class="line-inner">跨越距离</span></span>
+            <span class="hero-title-line"><span class="line-inner line-inner-late">抵达<span class="hero-kw">每一台设备</span></span></span>
           </h1>
-          <p class="hero-slogan">远程桌面，自有服务器，安全加密。</p>
-          <p class="hero-desc">无需注册、无需配置服务器地址，安装即连。画面与文件传输全程加密，数据只在企业自有服务器之间流转。</p>
+          <p class="hero-slogan">你的设备，始终在触手可及之处。</p>
+          <p class="hero-desc">把远程访问变成企业自己的安全基础设施。无需暴露公网资产，连接、画面与文件全程加密，数据只在你的服务器之间流转。</p>
           <div class="hero-actions">
             <a id="hero-download" class="btn btn-primary btn-lg" href="#downloads">立即下载</a>
-            <a class="btn btn-ghost btn-lg" href="#downloads">查看全部平台</a>
+            <a class="btn btn-ghost btn-lg" href="#ready">了解连接方式 <span aria-hidden="true">↗</span></a>
           </div>
+          <ul class="hero-proof" aria-label="产品能力">
+            <li><strong>私有化</strong><span>数据主权</span></li>
+            <li><strong>全平台</strong><span>一次部署</span></li>
+            <li><strong>端到端</strong><span>加密通道</span></li>
+          </ul>
           <p id="hero-detect" class="hero-detect" hidden></p>
         </div>
         <div class="hero-visual">
+          <div class="hero-console">
+            <div class="console-head">
+              <span class="console-wordmark">YINHE / SECURE TUNNEL</span>
+              <span class="console-live"><i></i> 链路就绪</span>
+            </div>
+            <div class="console-canvas">
           <!-- 星河流线背景（P2-E）：stroke-dashoffset 30s 循环，透明度 8–16%，reduced-motion 降级静态 -->
           <svg class="hero-river" viewBox="0 0 640 640" aria-hidden="true" focusable="false">
             <ellipse class="river-line river-a" cx="320" cy="320" rx="300" ry="182" transform="rotate(-18 320 320)"/>
@@ -84,6 +96,15 @@
             <source type="image/webp" srcset="assets/logo-320.webp 320w, assets/logo-640.webp 640w" sizes="(max-width: 960px) 300px, 440px">
             <img class="hero-logo" src="assets/logo-640.png" alt="蓝鲸银河全鲸 logo" width="640" height="640" fetchpriority="high">
           </picture>
+              <span class="orbit-label orbit-label-a">AES-256</span>
+              <span class="orbit-label orbit-label-b">CN / 12ms</span>
+            </div>
+            <div class="console-foot">
+              <span><small>SESSION</small><strong>端到端加密</strong></span>
+              <span><small>ROUTE</small><strong>企业自有节点</strong></span>
+              <span><small>STATUS</small><strong class="console-good">安全在线</strong></span>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -104,13 +125,13 @@
               </svg>
             </div>
             <h3 class="card-title">Windows</h3>
-            <p class="card-version" data-version>v1.0.0</p>
+            <p class="card-version" data-version>准备发布</p>
             <p class="card-note">支持 Windows 7 及以上；MSI 批量部署见「企业部署」分区</p>
             <div class="arch-seg" role="radiogroup" aria-label="Windows 架构选择">
               <button type="button" class="arch-option is-active" role="radio" aria-checked="true" data-arch="x64">x64</button>
               <button type="button" class="arch-option" role="radio" aria-checked="false" data-arch="x86">x86</button>
             </div>
-            <a class="btn btn-primary btn-block download-btn" data-platform="windows" href="#TODO-windows-x64"><span class="btn-label">下载 Windows 版</span></a>
+            <a class="btn btn-disabled btn-block download-btn" data-platform="windows" href="#downloads" aria-disabled="true"><span class="btn-label">准备发布</span></a>
             <p class="card-size" data-size></p>
           </article>
 
@@ -121,13 +142,13 @@
               </svg>
             </div>
             <h3 class="card-title">macOS</h3>
-            <p class="card-version" data-version>v1.0.0</p>
+            <p class="card-version" data-version>准备发布</p>
             <p class="card-note">首次运行需在「隐私与安全性」中允许，并授予辅助功能权限</p>
             <div class="arch-seg" role="radiogroup" aria-label="macOS 架构选择">
               <button type="button" class="arch-option is-active" role="radio" aria-checked="true" data-arch="arm64">Apple Silicon</button>
               <button type="button" class="arch-option" role="radio" aria-checked="false" data-arch="x64">Intel</button>
             </div>
-            <a class="btn btn-primary btn-block download-btn" data-platform="macos" href="#TODO-macos-arm64"><span class="btn-label">下载 macOS 版</span></a>
+            <a class="btn btn-disabled btn-block download-btn" data-platform="macos" href="#downloads" aria-disabled="true"><span class="btn-label">准备发布</span></a>
             <p class="card-size" data-size></p>
           </article>
 
@@ -139,13 +160,13 @@
               </svg>
             </div>
             <h3 class="card-title">Linux</h3>
-            <p class="card-version" data-version>v1.0.0</p>
+            <p class="card-version" data-version>准备发布</p>
             <p class="card-note">提供 deb / rpm / AppImage 多种格式，覆盖主流发行版</p>
             <div class="arch-seg" role="radiogroup" aria-label="Linux 架构选择">
               <button type="button" class="arch-option is-active" role="radio" aria-checked="true" data-arch="x64">x64</button>
               <button type="button" class="arch-option" role="radio" aria-checked="false" data-arch="arm64">ARM64</button>
             </div>
-            <a class="btn btn-primary btn-block download-btn" data-platform="linux" href="#TODO-linux-x64"><span class="btn-label">下载 Linux 版</span></a>
+            <a class="btn btn-disabled btn-block download-btn" data-platform="linux" href="#downloads" aria-disabled="true"><span class="btn-label">准备发布</span></a>
             <p class="card-size" data-size></p>
           </article>
 
@@ -156,13 +177,13 @@
               </svg>
             </div>
             <h3 class="card-title">Android</h3>
-            <p class="card-version" data-version>v1.0.0</p>
+            <p class="card-version" data-version>准备发布</p>
             <p class="card-note">APK 直装，支持 Android 6.0 及以上，手机平板通用</p>
             <div class="arch-seg" role="radiogroup" aria-label="Android 架构选择">
               <button type="button" class="arch-option is-active" role="radio" aria-checked="true" data-arch="arm64">ARM64</button>
               <button type="button" class="arch-option" role="radio" aria-checked="false" data-arch="armv7">ARMv7</button>
             </div>
-            <a class="btn btn-primary btn-block download-btn" data-platform="android" href="#TODO-android-arm64"><span class="btn-label">下载 Android 版</span></a>
+            <a class="btn btn-disabled btn-block download-btn" data-platform="android" href="#downloads" aria-disabled="true"><span class="btn-label">准备发布</span></a>
             <p class="card-size" data-size></p>
           </article>
 
@@ -177,7 +198,7 @@
             <h3 class="card-title">iOS</h3>
             <p class="card-version" data-version>—</p>
             <p class="card-note">App Store 版本筹备中，敬请期待</p>
-            <a class="btn btn-disabled btn-block download-btn" data-platform="ios" href="#TODO-ios" aria-disabled="true"><span class="btn-label">敬请期待</span></a>
+            <a class="btn btn-disabled btn-block download-btn" data-platform="ios" href="#downloads" aria-disabled="true" tabindex="-1"><span class="btn-label">敬请期待</span></a>
           </article>
 
         </div>
@@ -195,9 +216,9 @@
           </div>
           <div class="enterprise-actions">
             <!-- TODO(发版管线)：链接为企业包占位地址，上架前由 manifest.enterprise 注入真实地址与校验信息 -->
-            <a class="btn btn-ghost" href="#TODO-enterprise-offline" data-enterprise="offline">离线安装包（全平台）</a>
-            <a class="btn btn-ghost" href="#TODO-enterprise-msi" data-enterprise="msi">MSI 批量部署包</a>
-            <a class="btn btn-ghost" href="#TODO-enterprise-docs" data-enterprise="docs">批量部署说明</a>
+            <a class="btn btn-disabled" href="#enterprise" data-enterprise="offline" aria-disabled="true">离线安装包准备中</a>
+            <a class="btn btn-disabled" href="#enterprise" data-enterprise="msi" aria-disabled="true">MSI 部署包准备中</a>
+            <a class="btn btn-disabled" href="#enterprise" data-enterprise="docs" aria-disabled="true">部署说明准备中</a>
           </div>
         </div>
       </div>
@@ -526,10 +547,10 @@
 
         </div>
 
-        <!-- 页尾保留单一支持入口（规范 v2.1 §2.5.D），占位地址由拦截器提示 -->
+        <!-- 页尾保留单一支持入口（规范 v2.1 §2.5.D）；正式工单地址发布前保持禁用 -->
         <div class="faq-support" data-reveal data-reveal-group="2">
           <p class="faq-support-text">仍未解决？</p>
-          <a class="btn btn-ghost" href="#TODO-support">联系运维支持</a>
+          <a class="btn btn-ghost is-disabled" href="#faq" aria-disabled="true" tabindex="-1">支持入口准备中</a>
         </div>
       </div>
     </section>
@@ -551,6 +572,6 @@
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-  <script src="main.js"></script>
+  <script src="main.js?v=20260722-p0-1"></script>
 </body>
 </html>

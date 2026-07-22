@@ -25,27 +25,27 @@
    * ====================================================================== */
   var FALLBACK_MANIFEST = {
     platforms: {
-      windows: { name: "Windows", version: "v1.0.0", defaultArch: "x64", arches: {
+      windows: { name: "Windows", version: "准备发布", defaultArch: "x64", arches: {
         x64: { url: "#TODO-windows-x64", sha256: "", size: null },
         x86: { url: "#TODO-windows-x86", sha256: "", size: null }
       } },
-      macos: { name: "macOS", version: "v1.0.0", defaultArch: "arm64", arches: {
+      macos: { name: "macOS", version: "准备发布", defaultArch: "arm64", arches: {
         arm64: { url: "#TODO-macos-arm64", sha256: "", size: null },
         x64: { url: "#TODO-macos-x64", sha256: "", size: null }
       } },
-      linux: { name: "Linux", version: "v1.0.0", defaultArch: "x64", arches: {
+      linux: { name: "Linux", version: "准备发布", defaultArch: "x64", arches: {
         x64: { url: "#TODO-linux-x64", sha256: "", size: null },
         arm64: { url: "#TODO-linux-arm64", sha256: "", size: null }
       } },
-      android: { name: "Android", version: "v1.0.0", defaultArch: "arm64", arches: {
+      android: { name: "Android", version: "准备发布", defaultArch: "arm64", arches: {
         arm64: { url: "#TODO-android-arm64", sha256: "", size: null },
         armv7: { url: "#TODO-android-armv7", sha256: "", size: null }
       } },
       ios: { name: "iOS", version: "—", disabled: true, defaultArch: null, arches: {} }
     },
     enterprise: {
-      offline: { name: "离线安装包（全平台）", version: "v1.0.0", url: "#TODO-enterprise-offline", sha256: "", size: null },
-      msi: { name: "MSI 批量部署包", version: "v1.0.0", url: "#TODO-enterprise-msi", sha256: "", size: null },
+      offline: { name: "离线安装包（全平台）", version: "准备发布", url: "#TODO-enterprise-offline", sha256: "", size: null },
+      msi: { name: "MSI 批量部署包", version: "准备发布", url: "#TODO-enterprise-msi", sha256: "", size: null },
       docs: { name: "批量部署说明", version: "", url: "#TODO-enterprise-docs", sha256: "", size: null }
     }
   };
@@ -78,6 +78,16 @@
 
   function isPlaceholder(url) {
     return !url || url.indexOf(PLACEHOLDER_PREFIX) === 0;
+  }
+
+  function hasPublishedArch(platform) {
+    var p = MANIFEST.platforms && MANIFEST.platforms[platform];
+    if (!p || !p.arches) return false;
+    var keys = Object.keys(p.arches);
+    for (var i = 0; i < keys.length; i++) {
+      if (!isPlaceholder(p.arches[keys[i]] && p.arches[keys[i]].url)) return true;
+    }
+    return false;
   }
 
   /** 取某平台某架构的 manifest 条目；不存在返回 null。 */
@@ -131,13 +141,16 @@
     }
 
     var archEntry = getArchEntry(platform, entry.defaultArch);
+    var published = archEntry && !isPlaceholder(archEntry.url);
     if (heroBtn) {
-      heroBtn.textContent = "下载 " + entry.name + " 版";
-      heroBtn.setAttribute("href", archEntry ? archEntry.url : "#downloads");
+      heroBtn.textContent = published ? ("下载 " + entry.name + " 版") : "查看发布进度";
+      heroBtn.setAttribute("href", published ? archEntry.url : "#downloads");
     }
 
     if (detectTip) {
-      detectTip.textContent = "已为你检测当前设备：" + entry.name + " · " + entry.version;
+      detectTip.textContent = published
+        ? ("已为你检测当前设备：" + entry.name + " · " + entry.version)
+        : ("已为你检测当前设备：" + entry.name + " · 客户端正在准备发布");
       detectTip.hidden = false;
     }
 
@@ -164,13 +177,16 @@
     var sizeEl = card.querySelector("[data-size]");
 
     if (btn) {
-      btn.setAttribute("href", entry ? entry.url : "#TODO-" + platform);
+      var available = entry && !isPlaceholder(entry.url);
+      btn.setAttribute("href", available ? entry.url : "#downloads");
       if (!btn.dataset.idleLabel) {
         var labelEl = btn.querySelector(".btn-label");
         btn.dataset.idleLabel = labelEl ? labelEl.textContent : btn.textContent;
       }
-      // 切换下载目标后复位到默认态，避免残留上一目标的失败/进度态
-      setBtnState(btn, BTN_STATE.IDLE, btn.dataset.idleLabel);
+      btn.classList.toggle("btn-disabled", !available);
+      btn.setAttribute("aria-disabled", available ? "false" : "true");
+      // 未发布制品直接呈现不可用状态，避免“可下载”假入口。
+      setBtnState(btn, BTN_STATE.IDLE, available ? btn.dataset.idleLabel : "准备发布");
     }
     if (sizeEl) sizeEl.textContent = entry ? formatSize(entry.size) : "";
   }
@@ -191,7 +207,9 @@
       }
 
       var versionEl = card.querySelector("[data-version]");
-      if (versionEl) versionEl.textContent = p.version;
+      var published = hasPublishedArch(platform);
+      if (versionEl) versionEl.textContent = published ? p.version : "准备发布";
+      card.classList.toggle("is-unavailable", !published && !p.disabled);
 
       // 架构选项与 manifest 对齐：manifest 没有的架构隐藏对应选项
       var options = card.querySelectorAll(".arch-option");
@@ -222,7 +240,15 @@
     var links = document.querySelectorAll("[data-enterprise]");
     for (var i = 0; i < links.length; i++) {
       var key = links[i].getAttribute("data-enterprise");
-      if (ent[key] && ent[key].url) links[i].setAttribute("href", ent[key].url);
+      if (ent[key] && ent[key].url && !isPlaceholder(ent[key].url)) {
+        links[i].setAttribute("href", ent[key].url);
+        links[i].classList.remove("btn-disabled");
+        links[i].setAttribute("aria-disabled", "false");
+      } else {
+        links[i].setAttribute("href", "#enterprise");
+        links[i].classList.add("btn-disabled");
+        links[i].setAttribute("aria-disabled", "true");
+      }
     }
   }
 
