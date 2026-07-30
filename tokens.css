@@ -21,6 +21,8 @@
   --yj-brand-hover-icon-bg: rgba(90,158,255,0.12);
   --yj-gradient-galaxy: linear-gradient(135deg, #102647 0%, #2F80FF 45%, #00C2FF 100%);
   --yj-gradient-blue-cyan: linear-gradient(135deg, #2F80FF 0%, #00C2FF 100%);
+  --yj-on-deep-primary: #F2F6FC;
+  --yj-on-deep-secondary: #AAB7CA;
   --yj-blue-50: #EEF6FF;
   --yj-blue-100: #D9EAFF;
   --yj-blue-200: #B9D7FF;
