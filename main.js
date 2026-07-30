@@ -189,6 +189,60 @@
       setBtnState(btn, BTN_STATE.IDLE, available ? btn.dataset.idleLabel : "准备发布");
     }
     if (sizeEl) sizeEl.textContent = entry ? formatSize(entry.size) : "";
+
+    // SHA-256 与「如何验证」（设计稿 §6.2）：只有真的有摘要时才显示。
+    // 没有摘要就什么都不写——摆一个空的「SHA-256:」比不摆更让人不放心。
+    var hashEl = card.querySelector("[data-hash]");
+    if (hashEl) {
+      var sha = entry && entry.sha256 ? String(entry.sha256).trim() : "";
+      if (sha) {
+        hashEl.hidden = false;
+        hashEl.textContent = "";
+        var code = document.createElement("code");
+        code.className = "hash-value";
+        code.textContent = sha;
+        code.setAttribute("title", "SHA-256: " + sha);
+        var link = document.createElement("a");
+        link.className = "hash-howto";
+        link.href = "#faq-q-verify";
+        link.textContent = "如何验证";
+        hashEl.appendChild(document.createTextNode("SHA-256 "));
+        hashEl.appendChild(code);
+        hashEl.appendChild(document.createTextNode(" · "));
+        hashEl.appendChild(link);
+      } else {
+        hashEl.hidden = true;
+        hashEl.textContent = "";
+      }
+    }
+  }
+
+  /* ----------------------------------------------------------------------
+   * 首屏可信条（设计稿 §6.2）
+   * 版本与发布日期取 manifest；签名主体在 manifest 里没有对应字段之前，
+   * 如实显示「未签名 · 未公证」，不留空、不含糊。
+   * -------------------------------------------------------------------- */
+  function hydrateTrust() {
+    var meta = MANIFEST._meta || {};
+    var platforms = MANIFEST.platforms || {};
+    function set(key, text) {
+      var el = document.querySelector('[data-trust="' + key + '"]');
+      if (el && text) el.textContent = text;
+    }
+    // 取任意一个已发布平台的版本号作为当前稳定版本
+    var version = "";
+    var names = [];
+    for (var k in platforms) {
+      if (!Object.prototype.hasOwnProperty.call(platforms, k)) continue;
+      var p = platforms[k];
+      if (p.disabled) continue;
+      if (!version && p.version) version = p.version;
+      if (p.name) names.push(p.name);
+    }
+    set("version", version || "准备发布");
+    set("date", meta.updatedAt || "—");
+    set("signing", meta.signing || "当前版本未签名 · 未公证");
+    if (names.length) set("platforms", names.join(" · "));
   }
 
   /** 用 manifest 回填各卡片：版本号、架构选项可用性、下载目标；缺失平台整卡隐藏。 */
@@ -576,6 +630,7 @@
     loadManifest().then(function (manifest) {
       MANIFEST = manifest;
       hydrateCards();
+      hydrateTrust();
       hydrateEnterprise();
       bindDownloadButtons();
       bindArchSelectors();

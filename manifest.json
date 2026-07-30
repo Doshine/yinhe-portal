@@ -1,9 +1,10 @@
 {
   "_meta": {
-    "note": "WS4-3 手工维护过渡版：发版管线就绪后由 release 脚本产出本文件，填入真实 url / sha256 / size（字节）。url 保持 #TODO- 占位时，前端拦截点击并提示「安装包即将上架」。平台整项缺失时前端降级隐藏对应下载卡。",
+    "note": "WS4-3 手工维护过渡版：发版管线就绪后由 release 脚本产出本文件，填入真实 url / sha256 / size（字节）。url 保持 #TODO- 占位时，前端拦截点击并提示「安装包即将上架」。平台整项缺失时前端降级隐藏对应下载卡。 signing 字段由发版脚本在签名/公证完成后写入真实签名主体；空缺时门户如实显示未签名（设计稿 §6.2）。",
     "generatedBy": "manual",
     "schemaVersion": 1,
-    "updatedAt": "2026-07-21"
+    "updatedAt": "2026-07-21",
+    "signing": "当前版本未签名 · 未公证（拿到证书后此处填签名主体）"
   },
   "platforms": {
     "windows": {
@@ -11,8 +12,16 @@
       "version": "v1.0.0",
       "defaultArch": "x64",
       "arches": {
-        "x64": { "url": "#TODO-windows-x64", "sha256": "", "size": null },
-        "x86": { "url": "#TODO-windows-x86", "sha256": "", "size": null }
+        "x64": {
+          "url": "#TODO-windows-x64",
+          "sha256": "",
+          "size": null
+        },
+        "x86": {
+          "url": "#TODO-windows-x86",
+          "sha256": "",
+          "size": null
+        }
       }
     },
     "macos": {
@@ -20,8 +29,16 @@
       "version": "v1.0.0",
       "defaultArch": "arm64",
       "arches": {
-        "arm64": { "url": "#TODO-macos-arm64", "sha256": "", "size": null },
-        "x64": { "url": "#TODO-macos-x64", "sha256": "", "size": null }
+        "arm64": {
+          "url": "#TODO-macos-arm64",
+          "sha256": "",
+          "size": null
+        },
+        "x64": {
+          "url": "#TODO-macos-x64",
+          "sha256": "",
+          "size": null
+        }
       }
     },
     "linux": {
@@ -29,8 +46,16 @@
       "version": "v1.0.0",
       "defaultArch": "x64",
       "arches": {
-        "x64": { "url": "#TODO-linux-x64", "sha256": "", "size": null },
-        "arm64": { "url": "#TODO-linux-arm64", "sha256": "", "size": null }
+        "x64": {
+          "url": "#TODO-linux-x64",
+          "sha256": "",
+          "size": null
+        },
+        "arm64": {
+          "url": "#TODO-linux-arm64",
+          "sha256": "",
+          "size": null
+        }
       }
     },
     "android": {
@@ -38,8 +63,16 @@
       "version": "v1.0.0",
       "defaultArch": "arm64",
       "arches": {
-        "arm64": { "url": "#TODO-android-arm64", "sha256": "", "size": null },
-        "armv7": { "url": "#TODO-android-armv7", "sha256": "", "size": null }
+        "arm64": {
+          "url": "#TODO-android-arm64",
+          "sha256": "",
+          "size": null
+        },
+        "armv7": {
+          "url": "#TODO-android-armv7",
+          "sha256": "",
+          "size": null
+        }
       }
     },
     "ios": {
@@ -51,8 +84,26 @@
     }
   },
   "enterprise": {
-    "offline": { "name": "离线安装包（全平台）", "version": "v1.0.0", "url": "#TODO-enterprise-offline", "sha256": "", "size": null },
-    "msi": { "name": "MSI 批量部署包", "version": "v1.0.0", "url": "#TODO-enterprise-msi", "sha256": "", "size": null },
-    "docs": { "name": "批量部署说明", "version": "", "url": "#TODO-enterprise-docs", "sha256": "", "size": null }
+    "offline": {
+      "name": "离线安装包（全平台）",
+      "version": "v1.0.0",
+      "url": "#TODO-enterprise-offline",
+      "sha256": "",
+      "size": null
+    },
+    "msi": {
+      "name": "MSI 批量部署包",
+      "version": "v1.0.0",
+      "url": "#TODO-enterprise-msi",
+      "sha256": "",
+      "size": null
+    },
+    "docs": {
+      "name": "批量部署说明",
+      "version": "",
+      "url": "#TODO-enterprise-docs",
+      "sha256": "",
+      "size": null
+    }
   }
 }

@@ -73,6 +73,14 @@
             <li><strong>端到端</strong><span>加密通道</span></li>
           </ul>
           <p id="hero-detect" class="hero-detect" hidden></p>
+          <!-- 可信信息（设计稿 §6.2）：让人在下载前就知道装的是什么、谁签的。
+               签名主体拿到证书前如实标注「未签名 / 未公证」，不含糊其辞。 -->
+          <dl class="hero-trust" aria-label="发布与签名信息">
+            <div><dt>当前版本</dt><dd data-trust="version">准备发布</dd></div>
+            <div><dt>发布日期</dt><dd data-trust="date">—</dd></div>
+            <div><dt>代码签名</dt><dd data-trust="signing">当前版本未签名 · 未公证</dd></div>
+            <div><dt>支持平台</dt><dd data-trust="platforms">Windows · macOS · Linux · Android</dd></div>
+          </dl>
         </div>
         <div class="hero-visual">
           <div class="hero-console">
@@ -133,6 +141,7 @@
             </div>
             <a class="btn btn-disabled btn-block download-btn" data-platform="windows" href="#downloads" aria-disabled="true"><span class="btn-label">准备发布</span></a>
             <p class="card-size" data-size></p>
+            <p class="card-hash" data-hash hidden></p>
           </article>
 
           <article class="download-card" data-platform="macos">
@@ -150,6 +159,7 @@
             </div>
             <a class="btn btn-disabled btn-block download-btn" data-platform="macos" href="#downloads" aria-disabled="true"><span class="btn-label">准备发布</span></a>
             <p class="card-size" data-size></p>
+            <p class="card-hash" data-hash hidden></p>
           </article>
 
           <article class="download-card" data-platform="linux">
@@ -168,6 +178,7 @@
             </div>
             <a class="btn btn-disabled btn-block download-btn" data-platform="linux" href="#downloads" aria-disabled="true"><span class="btn-label">准备发布</span></a>
             <p class="card-size" data-size></p>
+            <p class="card-hash" data-hash hidden></p>
           </article>
 
           <article class="download-card" data-platform="android">
@@ -185,6 +196,7 @@
             </div>
             <a class="btn btn-disabled btn-block download-btn" data-platform="android" href="#downloads" aria-disabled="true"><span class="btn-label">准备发布</span></a>
             <p class="card-size" data-size></p>
+            <p class="card-hash" data-hash hidden></p>
           </article>
 
           <article class="download-card" data-platform="ios" aria-disabled="true">
@@ -504,7 +516,23 @@
             </button>
             <div class="faq-a" id="faq-a-4" role="region" aria-labelledby="faq-q-4">
               <div class="faq-a-inner">
-                <p>这是 Gatekeeper 对未公证应用的默认拦截。先在「系统设置 → 隐私与安全性」中点「仍要打开」；如仍提示损坏，在终端执行 <code>xattr -dr com.apple.quarantine /Applications/蓝鲸银河.app</code> 后重开。</p>
+                <p><strong>当前版本尚未完成 Apple 公证</strong>，macOS 会按默认策略拦截。请在「系统设置 → 隐私与安全性」页面找到被拦截的提示并点「仍要打开」。</p>
+                <p>如果这一步没有出现「仍要打开」，或仍提示「已损坏」，<strong>请联系公司 IT 获取安装协助</strong>，不要自行绕过系统的安全检查——那会一并关掉这台机器对其它来源不明程序的防护。公证完成后本页会更新签名主体，届时不再有此提示。</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item" data-category="security" data-open="false">
+            <button type="button" class="faq-q" id="faq-q-verify" aria-expanded="false" aria-controls="faq-a-verify">
+              <span>如何验证下载文件没有被篡改？</span>
+              <svg class="chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <div class="faq-a" id="faq-a-verify" role="region" aria-labelledby="faq-q-verify">
+              <div class="faq-a-inner">
+                <p>每个下载按钮下方都标了该文件的 SHA-256。下载完成后在本机算一遍，和页面上的值逐字符比对，一致就说明文件与我们发布的完全相同。</p>
+                <p>macOS / Linux：<code>shasum -a 256 &lt;文件名&gt;</code></p>
+                <p>Windows（PowerShell）：<code>Get-FileHash &lt;文件名&gt; -Algorithm SHA256</code></p>
+                <p>比对不一致请不要安装，直接联系公司 IT。</p>
               </div>
             </div>
           </div>

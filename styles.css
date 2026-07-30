@@ -1884,3 +1884,73 @@ body {
     animation: none;
   }
 }
+
+
+/* ======================================================================
+ * 可信信息（设计稿 §6.2）
+ * 首屏可信条 + 下载卡的 SHA-256 与「如何验证」。
+ * 颜色一律引用 tokens.css 的 --yj-*，不新增字面值。
+ * ==================================================================== */
+.hero-trust {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(148px, 1fr));
+  gap: var(--yj-spacing-md) var(--yj-spacing-xl);
+  margin: var(--yj-spacing-xl) 0 0;
+  padding: var(--yj-spacing-md) 0 0;
+  border-top: 1px solid var(--yj-divider);
+}
+
+.hero-trust div {
+  min-width: 0;
+}
+
+.hero-trust dt {
+  margin: 0 0 2px;
+  font-size: 11px;
+  line-height: 16px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--yj-on-deep-secondary);
+  opacity: .72;
+}
+
+.hero-trust dd {
+  margin: 0;
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--yj-on-deep-primary);
+  overflow-wrap: anywhere;
+}
+
+.card-hash {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px;
+  margin: 4px 0 0;
+  font-size: 11px;
+  line-height: 16px;
+  color: var(--yj-text-tertiary);
+}
+
+.card-hash .hash-value {
+  flex: 1 1 120px;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--yj-font-family-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.card-hash .hash-howto {
+  flex: none;
+  color: var(--yj-brand);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+}
+
+.card-hash .hash-howto:hover,
+.card-hash .hash-howto:focus-visible {
+  border-bottom-color: currentColor;
+}
